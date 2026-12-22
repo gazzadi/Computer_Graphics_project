@@ -8,7 +8,9 @@ vertices, counter-clockwise in image coordinates.
 from __future__ import annotations
 
 import numpy as np
+from scipy import ndimage
 from skimage import measure
+
 
 
 def region_pixels(mask: np.ndarray) -> np.ndarray:
@@ -55,3 +57,27 @@ def signed_area(pts: np.ndarray) -> float:
     """Signed area of a polygon given as (M, 2) ordered vertices."""
     x, y = pts[:, 0], pts[:, 1]
     return 0.5 * float(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y))
+
+
+def feather_mask(mask: np.ndarray, radius: float = 4.0) -> np.ndarray:
+    """Return a soft alpha matte in [0, 1] for ``mask``.
+
+    Interior pixels keep alpha 1; a linear ramp of width ``radius`` pixels is
+    applied inward from the boundary so the cloned patch blends without a
+    visible seam. ``radius <= 0`` returns the hard mask as float32.
+    """
+    hard = mask.astype(np.float32)
+    if radius <= 0:
+        return hard
+    # Distance to the nearest background pixel (0 outside the mask).
+    dist = ndimage.distance_transform_edt(mask).astype(np.float32)
+    alpha = np.clip(dist / radius, 0.0, 1.0)
+    return alpha
+
+
+def dilate_mask(mask: np.ndarray, iterations: int = 1) -> np.ndarray:
+    """Grow ``mask`` by ``iterations`` pixels (4-connected)."""
+    if iterations <= 0:
+        return mask
+    return ndimage.binary_dilation(mask, iterations=iterations)
+

@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .mask import boundary_contour
+from .mask import boundary_contour, feather_mask
 from .mvc import mean_value_coordinates
 
 
@@ -45,6 +45,38 @@ def _boundary_values(image: np.ndarray, contour: np.ndarray) -> np.ndarray:
     Returns (m, C) array.
     """
     return _sample_bilinear(image, contour)
+
+
+def _membrane(
+    source: np.ndarray,
+    target: np.ndarray,
+    mask: np.ndarray,
+    src_offset: tuple[int, int],
+    tgt_offset: tuple[int, int],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Compute the cloned patch values and their pixel locations in ``target``.
+
+    Returns ``(patch_f, trows, tcols)`` where ``patch_f`` is (n, C) and
+    ``trows``/``tcols`` are the (n,) target indices of the cloned pixels.
+    """
+    sr, sc = src_offset
+    tr, tc = tgt_offset
+
+    rows, cols = np.nonzero(mask)
+    local = np.stack([cols + 0.5, rows + 0.5], axis=1)
+    contour = boundary_contour(mask)
+
+    src_contour = contour + np.array([sc, sr])
+    tgt_contour = contour + np.array([tc, tr])
+    diff = _boundary_values(target, tgt_contour) - _boundary_values(source, src_contour)
+
+    lam = mean_value_coordinates(contour, local)
+    membrane = lam @ diff
+
+    patch_f = source[rows + sr, cols + sc] + membrane
+    return patch_f, rows + tr, cols + tc
+
+
 def clone_patch(
     source: np.ndarray,
     target: np.ndarray,
@@ -63,41 +95,33 @@ def clone_patch(
 
     Returns a copy of ``target`` with the cloned patch blended in.
     """
-    h, w = mask.shape
-    sr, sc = src_offset
-    tr, tc = tgt_offset
-
-    # Patch-view coordinates of the mask in the source and target canvases
-    # (pixel centers at +0.5 to stay consistent with the continuous model).
-    # Pixel centers are at index + 0.5, and the contour from find_contours is
-    # already in that same index space (pixel k spans [k, k+1], center k+0.5).
-    rows, cols = np.nonzero(mask)
-    local = np.stack([cols + 0.5, rows + 0.5], axis=1)
-
-    # Contour in local patch coordinates (same geometry for source and target).
-    contour = boundary_contour(mask)  # (m, 2) as (x, y), CCW
-
-    # Boundary values in source and target at corresponding vertices.
-    # Placing the patch at integer offset shifts index-space coords by that offset.
-    src_contour = contour + np.array([sc, sr])
-    tgt_contour = contour + np.array([tc, tr])
-    g_b = _boundary_values(source, src_contour)
-    f_b = _boundary_values(target, tgt_contour)
-    diff = f_b - g_b  # (m, C)
-
-    # Mean-value coordinates of every interior pixel w.r.t. the contour.
-    lam = mean_value_coordinates(contour, local)  # (n, m)
-
-    # Membrane r(x) = sum_i lambda_i(x) diff_i ; f(x) = g(x) + r(x)
-    membrane = lam @ diff  # (n, C)
-
-    srows, scols = rows + sr, cols + sc
-    trows, tcols = rows + tr, cols + tc
-
-    patch_g = source[srows, scols]
-    patch_f = patch_g + membrane
-
+    patch_f, trows, tcols = _membrane(source, target, mask, src_offset, tgt_offset)
     out = target.copy()
     out[trows, tcols] = patch_f
     return out
 
+
+def blend_clone(
+    source: np.ndarray,
+    target: np.ndarray,
+    mask: np.ndarray,
+    src_offset: tuple[int, int],
+    tgt_offset: tuple[int, int],
+    feather: float = 4.0,
+) -> np.ndarray:
+    """Clone a patch and composite it with a feathered alpha matte.
+
+    Same math as :func:`clone_patch`, but the interior result is blended into
+    the target with a soft matte (``feather`` pixels inward from the boundary),
+    removing any residual seam at the mask edge.
+
+    Returns a copy of ``target`` with the patch blended in.
+    """
+    patch_f, trows, tcols = _membrane(source, target, mask, src_offset, tgt_offset)
+    rows, cols = np.nonzero(mask)
+    alpha = feather_mask(mask, feather)[rows, cols].reshape(-1, 1)
+
+    out = target.copy()
+    base = out[trows, tcols]
+    out[trows, tcols] = base * (1.0 - alpha) + patch_f * alpha
+    return out

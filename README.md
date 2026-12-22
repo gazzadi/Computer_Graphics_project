@@ -23,14 +23,16 @@ pip install numpy scipy pillow scikit-image
 python src/main.py --source data/source.png --target data/target.png --mask data/mask.png --out out/result.png
 ```
 
+Optional flags: `--src-offset row,col` / `--tgt-offset row,col` (patch placement, default = mask bbox), `--feather` (edge feather width in px, default 4; `<= 0` disables), `--linear` (blend in linear light).
+
 ## Project structure
 
 ```
 .
-├── src/          # implementation
-├── data/         # test inputs (source, target, masks)
-├── out/          # generated results
-└── report/       # PDF report
+â”œâ”€â”€ src/          # implementation
+â”œâ”€â”€ data/         # test inputs (source, target, masks)
+â”œâ”€â”€ out/          # generated results
+â””â”€â”€ report/       # PDF report
 ```
 
 ## Author
