@@ -1,0 +1,50 @@
+{
+  "mvc": [],
+  "cases": [
+    {
+      "name": "concave",
+      "passed": true,
+      "fails": [],
+      "seam_target": 0.0248,
+      "seam_hard": 0.2687,
+      "seam_soft": 0.0876,
+      "mask_px": 8916
+    },
+    {
+      "name": "gradient",
+      "passed": true,
+      "fails": [],
+      "seam_target": 0.0573,
+      "seam_hard": 0.0758,
+      "seam_soft": 0.0625,
+      "mask_px": 5013
+    },
+    {
+      "name": "identity",
+      "passed": true,
+      "fails": [],
+      "seam_target": 0.0355,
+      "seam_hard": 0.0355,
+      "seam_soft": 0.0355,
+      "mask_px": 7825
+    },
+    {
+      "name": "small",
+      "passed": true,
+      "fails": [],
+      "seam_target": 0.0242,
+      "seam_hard": 0.0276,
+      "seam_soft": 0.0258,
+      "mask_px": 193
+    },
+    {
+      "name": "texture",
+      "passed": true,
+      "fails": [],
+      "seam_target": 0.3019,
+      "seam_hard": 0.6005,
+      "seam_soft": 0.6007,
+      "mask_px": 14400
+    }
+  ]
+}

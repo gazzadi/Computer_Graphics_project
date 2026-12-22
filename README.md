@@ -25,6 +25,15 @@ python src/main.py --source data/source.png --target data/target.png --mask data
 
 Optional flags: `--src-offset row,col` / `--tgt-offset row,col` (patch placement, default = mask bbox), `--feather` (edge feather width in px, default 4; `<= 0` disables), `--linear` (blend in linear light).
 
+## Tests
+
+Generate the synthetic test cases and run the correctness suite:
+
+```bash
+python tools/make_testdata.py   # writes data/testcases/<name>/{source,target,mask}.png
+python tools/run_tests.py       # invariant checks + previews under out/tests/
+```
+
 ## Project structure
 
 ```

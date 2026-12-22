@@ -1,0 +1,47 @@
+{
+  "gradient": {
+    "mask_pixels": 5013,
+    "bbox": [
+      61,
+      181,
+      140,
+      260
+    ]
+  },
+  "texture": {
+    "mask_pixels": 14400,
+    "bbox": [
+      70,
+      160,
+      190,
+      280
+    ]
+  },
+  "concave": {
+    "mask_pixels": 8916,
+    "bbox": [
+      69,
+      99,
+      184,
+      224
+    ]
+  },
+  "identity": {
+    "mask_pixels": 7825,
+    "bbox": [
+      79,
+      111,
+      178,
+      210
+    ]
+  },
+  "small": {
+    "mask_pixels": 193,
+    "bbox": [
+      53,
+      73,
+      68,
+      88
+    ]
+  }
+}
