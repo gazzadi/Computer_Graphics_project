@@ -1,5 +1,5 @@
-from .mask import region_pixels, bbox, boundary_contour, signed_area
 from .mvc import mean_value_coordinates
+from .cloning import clone_patch
 
 __all__ = [
     "load_image",
@@ -12,4 +12,5 @@ __all__ = [
     "boundary_contour",
     "signed_area",
     "mean_value_coordinates",
+    "clone_patch",
 ]
