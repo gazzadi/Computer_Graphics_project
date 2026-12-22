@@ -1,0 +1,21 @@
+# --- Internal documentation (not part of the deliverable) ---
+BIBBIA.md
+docs/
+cg_image_cloning_notes_formulas_llm.md
+cg_image_cloning_spec_llm.md
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- Generated / scratch ---
+out/
+*.log
+.DS_Store
+.idea/
+.vscode/
