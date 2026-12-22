@@ -1,5 +1,6 @@
 {
   "gradient": {
+    "kind": "quality",
     "mask_pixels": 5013,
     "bbox": [
       61,
@@ -9,6 +10,7 @@
     ]
   },
   "texture": {
+    "kind": "quality",
     "mask_pixels": 14400,
     "bbox": [
       70,
@@ -18,6 +20,7 @@
     ]
   },
   "concave": {
+    "kind": "quality",
     "mask_pixels": 8916,
     "bbox": [
       69,
@@ -27,6 +30,7 @@
     ]
   },
   "identity": {
+    "kind": "quality",
     "mask_pixels": 7825,
     "bbox": [
       79,
@@ -36,6 +40,167 @@
     ]
   },
   "small": {
+    "kind": "quality",
+    "mask_pixels": 193,
+    "bbox": [
+      53,
+      73,
+      68,
+      88
+    ]
+  },
+  "flat_on_texture": {
+    "kind": "quality",
+    "mask_pixels": 5013,
+    "bbox": [
+      71,
+      111,
+      150,
+      190
+    ]
+  },
+  "gradient_mask_edge_rect": {
+    "kind": "quality",
+    "mask_pixels": 10000,
+    "bbox": [
+      80,
+      120,
+      180,
+      220
+    ]
+  },
+  "gradient_mask_edge_circ": {
+    "kind": "quality",
+    "mask_pixels": 6349,
+    "bbox": [
+      86,
+      126,
+      175,
+      215
+    ]
+  },
+  "tiny_mask": {
+    "kind": "geometry",
+    "mask_pixels": 9,
+    "bbox": [
+      128,
+      158,
+      131,
+      161
+    ]
+  },
+  "mask_at_border": {
+    "kind": "geometry",
+    "mask_pixels": 4800,
+    "bbox": [
+      0,
+      0,
+      60,
+      80
+    ]
+  },
+  "src_eq_tgt_shift": {
+    "kind": "quality",
+    "mask_pixels": 4049,
+    "bbox": [
+      85,
+      135,
+      156,
+      206
+    ]
+  },
+  "illum_extreme": {
+    "kind": "quality",
+    "mask_pixels": 4509,
+    "bbox": [
+      91,
+      123,
+      166,
+      198
+    ]
+  },
+  "hue_jump": {
+    "kind": "quality",
+    "mask_pixels": 5521,
+    "bbox": [
+      79,
+      129,
+      162,
+      212
+    ]
+  },
+  "checker_target": {
+    "kind": "quality",
+    "mask_pixels": 4049,
+    "bbox": [
+      93,
+      125,
+      164,
+      196
+    ]
+  },
+  "jagged_mask": {
+    "kind": "geometry",
+    "mask_pixels": 9761,
+    "bbox": [
+      80,
+      110,
+      180,
+      210
+    ]
+  },
+  "hollow_mask": {
+    "kind": "geometry",
+    "mask_pixels": 7948,
+    "bbox": [
+      74,
+      106,
+      183,
+      215
+    ]
+  },
+  "thin_strip": {
+    "kind": "geometry",
+    "mask_pixels": 1200,
+    "bbox": [
+      125,
+      60,
+      131,
+      260
+    ]
+  },
+  "disjoint_mask": {
+    "kind": "geometry",
+    "mask_pixels": 4858,
+    "bbox": [
+      95,
+      77,
+      162,
+      255
+    ]
+  },
+  "large_mask": {
+    "kind": "perf",
+    "mask_pixels": 45213,
+    "bbox": [
+      81,
+      81,
+      320,
+      320
+    ]
+  },
+  "large_contour": {
+    "kind": "perf",
+    "mask_pixels": 25433,
+    "bbox": [
+      111,
+      111,
+      290,
+      290
+    ]
+  },
+  "bench_matrix": {
+    "kind": "perf",
     "mask_pixels": 193,
     "bbox": [
       53,

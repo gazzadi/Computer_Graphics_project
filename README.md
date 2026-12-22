@@ -30,9 +30,15 @@ Optional flags: `--src-offset row,col` / `--tgt-offset row,col` (patch placement
 Generate the synthetic test cases and run the correctness suite:
 
 ```bash
-python tools/make_testdata.py   # writes data/testcases/<name>/{source,target,mask}.png
-python tools/run_tests.py       # invariant checks + previews under out/tests/
+python tools/make_testdata.py      # writes data/testcases/<name>/{source,target,mask}.png
+python tools/run_tests.py          # invariants + previews under out/tests/
 ```
+
+`make_testdata.py` accepts `--only name1,name2` to (re)generate selected cases.
+`run_tests.py` auto-scans every `data/testcases/*/` folder containing
+`source.png`/`target.png`/`mask.png`; flags: `--json-only` (skip PNG previews),
+`--no-bench` (skip the n x m timing matrix written to `out/tests/bench.json`).
+Cases marked `perf` in `manifest.json` are measured, not pass/fail.
 
 ## Project structure
 
