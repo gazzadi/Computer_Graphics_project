@@ -14,8 +14,8 @@ env/
 .ipynb_checkpoints/
 
 # --- Generated / scratch ---
-out/
 *.log
 .DS_Store
 .idea/
 .vscode/
+
